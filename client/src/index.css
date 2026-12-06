@@ -231,3 +231,95 @@ a {
     padding: 40px 7%;
   }
 }
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.site-header nav a:hover {
+  color: #315c48;
+}
+
+.auth-page {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+}
+
+.auth-page h1 {
+  margin-bottom: 10px;
+}
+
+.auth-page > p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.auth-form label {
+  font-weight: 600;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.auth-form button,
+.book-info button {
+  padding: 12px 16px;
+  background: #315c48;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.book-info button {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.auth-page a {
+  color: #315c48;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    height: auto;
+    padding: 18px 7%;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .site-header nav {
+    gap: 12px;
+  }
+
+  .auth-page {
+    margin: 30px 7%;
+  }
+}
