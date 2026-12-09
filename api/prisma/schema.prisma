@@ -16,6 +16,19 @@ enum Role {
   PATRON
   LIBRARIAN
 }
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
 
 model User {
   id        Int      @id @default(autoincrement())
@@ -24,6 +37,8 @@ model User {
   password  String
   role      Role     @default(PATRON)
   createdAt DateTime @default(now())
+  borrowRequests BorrowRequest[]
+  bookings       Booking[]
 }
 
 model Genre {
@@ -42,9 +57,52 @@ model Book {
   publishedYear   Int?
   totalCopies     Int      @default(1)
   availableCopies Int      @default(1)
+  borrowRequests BorrowRequest[]
 
   genreId Int
   genre   Genre    @relation(fields: [genreId], references: [id])
 
   createdAt DateTime @default(now())
+}
+
+model BorrowRequest {
+  id         Int          @id @default(autoincrement())
+  userId     Int
+  bookId     Int
+  status     BorrowStatus @default(PENDING)
+  requestDate DateTime    @default(now())
+  dueDate    DateTime
+  returnedAt DateTime?
+  fineAmount Float        @default(0)
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Space {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  capacity    Int       @default(1)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
+  status    BookingStatus @default(PENDING)
+
+  user  User  @relation(fields: [userId], references: [id])
+  space Space @relation(fields: [spaceId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
